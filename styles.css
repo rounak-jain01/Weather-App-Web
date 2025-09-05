@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-primary: 'Poppins', sans-serif;
+
+    /* Glassmorphism Theme */
+    --color-surface: rgba(255, 255, 255, 0.15);
+    --color-surface-darker: rgba(0, 0, 0, 0.15);
+    --color-on-surface: #ffffff;
+    --color-stroke: rgba(255, 255, 255, 0.25);
+    --color-primary: #a972ff;
+    --color-primary-hover: #904de6;
+
+    --border-radius-lg: 30px;
+    --border-radius-md: 20px;
+    --shadow-main: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --transition-speed: 0.3s;
+    --backdrop-blur: blur(10px);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-image: linear-gradient(to right top, #6d82fe, #5e6ceb, #5255d7, #483dc3, #3f22af);
+    color: var(--color-on-surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+    padding: 1rem;
+}
+
+.main {
+    background-color: var(--color-surface);
+    backdrop-filter: var(--backdrop-blur);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-main);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    min-height: 250px;
+    border: 1px solid var(--color-stroke);
+}
+
+.mainhead {
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.cinp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.city {
+    width: 100%;
+}
+
+#inp {
+    font-size: 1.2rem;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-stroke);
+    width: 100%;
+    text-align: left;
+    transition: all var(--transition-speed) ease;
+}
+
+#inp::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#inp:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px hsla(263, 100%, 72%, 0.5);
+}
+
+.ibtn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+#sbtn,
+#lbtn {
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: var(--color-primary);
+    color: var(--color-on-surface);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+#sbtn:hover,
+#lbtn:hover {
+    background-color: var(--color-primary-hover);
+    ;
+    transform: translateY(-2px);
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.cname {
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.ctemp {
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.cinfo {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1.1rem;
+    justify-content: space-around;
+    text-align: center;
+    border-radius: var(--border-radius-md);
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--color-surface-darker);
+}
+
+.cwind,
+.cppt,
+.chmd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    flex-basis: 0;
+    flex-grow: 1;
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+    display: none;
+    width: 60px;
+    aspect-ratio: 2;
+    --_g: no-repeat radial-gradient(circle closest-side, #fff 90%, #0000);
+    background:
+        var(--_g) 0% 50%,
+        var(--_g) 50% 50%,
+        var(--_g) 100% 50%;
+    background-size: calc(100%/3) 50%;
+    animation: l3 1s infinite linear;
+}
+
+@keyframes l3 {
+    20% {
+        background-position: 0% 0%, 50% 50%, 100% 50%
+    }
+
+    40% {
+        background-position: 0% 100%, 50% 0%, 100% 50%
+    }
+
+    60% {
+        background-position: 0% 50%, 50% 100%, 100% 0%
+    }
+
+    80% {
+        background-position: 0% 50%, 50% 50%, 100% 100%
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .main {
+        padding: 1.5rem;
+        gap: 1.2rem;
+    }
+
+    .mainhead {
+        font-size: 1.8rem;
+    }
+
+    .ctemp {
+        font-size: 3.2rem;
+    }
+}
